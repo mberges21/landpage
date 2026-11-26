@@ -22,7 +22,7 @@ _Last updated: 14 Oct 2026 · Maintained by Claude as the working to-do list for
 
 - [ ] **Testimonials**: 2–3 quotes each from studio clients, students, festival / retreat organisers (slots ready on Studio page).
 - [ ] **Google reviews**: ask past students and clients once the Business Profile is live.
-- [ ] **Technical rider**: list setup needs (decks, mixer, mics, inputs) → add a rider section to both press kits.
+- [x] **Technical rider**: `/rider/` + `/es/rider/`, generated from the gear chosen for each show (link carries the setup); linked from both press kits (27 Nov 2026).
 - [ ] **Before / after audio** on the Studio page (a short mix comparison).
 - [ ] **Press kit (EN)**: say "Costa Blanca" instead of "Spain", like the Spanish version — decide.
 - [ ] **Bios**: keep or remove "Colombian" in the press kit bios — decide.

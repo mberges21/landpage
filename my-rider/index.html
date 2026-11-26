@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi rider · editor</title>
+<meta name="description" content="Rider técnico del live set de Marcelo Bergés: flautas, guitarra y electrónica en vivo. Requisitos para el venue, lista de entradas, stage plot y flujo de señal.">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261108k">
+<style>
+:root{ --audio:#ee8a4c; --midi:#e3c072; --usb:#c2ae96; }
+.pk-bar { position:sticky; top:0; z-index:50; background:rgba(43,33,26,.94); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.pk-bar .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px; }
+.pk-bar .nav-logo span { color:var(--ink); }
+.pk-bar-actions { display:flex; gap:10px; }
+.pk-bar .btn { padding:11px 16px; font-size:.66rem; }
+.pk-lang { font-family:'DM Mono',monospace; font-size:.66rem; letter-spacing:.16em; text-decoration:none; color:var(--ink); border:1px solid rgba(239,230,216,.3); padding:10px 11px; align-self:center; }
+.pk-lang:hover { border-color:var(--terra2); color:var(--terra2); }
+@media(max-width:600px) { .pk-bar .nav-logo span { display:none; } .pk-bar .btn-ghost { display:none; } }
+
+.rd-toc { position:sticky; top:64px; z-index:40; background:rgba(34,26,20,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.rd-toc .wrap { display:flex; align-items:center; gap:6px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; height:48px; }
+.rd-toc .wrap::-webkit-scrollbar { display:none; }
+.rd-toc small { font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.22em; text-transform:uppercase; color:var(--clay); padding-right:4px; }
+.rd-toc small + a { margin-left:2px; }
+.rd-toc a + small { margin-left:14px; padding-left:16px; border-left:1px solid var(--line-d); }
+.rd-toc a { font-family:'DM Mono',monospace; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); text-decoration:none; padding:7px 10px; border:1px solid transparent; }
+.rd-toc a:hover { color:var(--terra2); }
+.rd-toc a.on { color:var(--white); border-color:rgba(224,122,60,.55); background:rgba(224,122,60,.12); }
+
+.rd-cover { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); background:#33281f; border-bottom:1px solid var(--line); }
+@media(max-width:860px) { .rd-cover { grid-template-columns:1fr; } }
+.rd-cover-photo { position:relative; overflow:hidden; min-height:340px; }
+.rd-cover-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; }
+.rd-cover-text { display:flex; flex-direction:column; justify-content:center; gap:22px; padding:clamp(40px,6vw,84px) var(--gut); }
+.rd-title { font-family:'Cormorant',serif; font-weight:300; font-size:clamp(3.4rem,8vw,6.4rem); line-height:.92; color:#f3ebdf; letter-spacing:.01em; }
+.rd-title em { display:block; font-style:italic; font-size:.48em; line-height:1.1; color:var(--terra2); margin-top:10px; }
+.rd-cover .lead { max-width:56ch; }
+
+.glance { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border:1px solid var(--line-d); }
+@media(max-width:1000px) { .glance { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.glance div { padding:22px 20px; border-right:1px solid var(--line-d); border-bottom:1px solid var(--line-d); min-width:0; }
+.glance small { display:block; font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.22em; text-transform:uppercase; color:var(--terra2); margin-bottom:8px; }
+.glance b { font-family:'Cormorant',serif; font-size:1.25rem; font-weight:600; line-height:1.3; display:block; color:#f3ebdf; }
+
+.rd .section { padding:clamp(64px,8vw,104px) 0; scroll-margin-top:112px; }
+.rd .section + .section { border-top:1px solid var(--line); }
+.rd .sec-head { margin-bottom:40px; }
+.rd .h-section { margin-top:14px; }
+.rd-for { display:inline-block; font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.22em; text-transform:uppercase; color:var(--clay); border:1px solid var(--line-d); padding:5px 9px; margin-bottom:14px; }
+
+.rd-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+.rd-card { background:var(--card); border:1px solid var(--line); padding:30px; min-width:0; }
+.rd-card h3 { font-family:'Cormorant',serif; font-size:1.8rem; font-weight:600; color:#f3ebdf; margin-bottom:14px; }
+.rd-card ul { list-style:none; display:flex; flex-direction:column; }
+.rd-card li { padding:12px 0; border-top:1px solid var(--line); font-weight:300; color:var(--ink2); line-height:1.6; }
+.rd-card li:first-child { border-top:0; padding-top:0; }
+.rd-card li b { font-weight:500; color:var(--ink); }
+
+.rd-tbl { overflow-x:auto; background:var(--card); border:1px solid var(--line); }
+.rd-tbl table { border-collapse:collapse; width:100%; min-width:640px; }
+.rd-tbl th, .rd-tbl td { text-align:left; padding:14px 18px; border-bottom:1px solid var(--line); vertical-align:top; }
+.rd-tbl th { font-family:'DM Mono',monospace; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--clay); font-weight:400; background:rgba(0,0,0,.12); }
+.rd-tbl td { font-weight:300; color:var(--ink2); font-size:.98rem; }
+.rd-tbl td:first-child { color:var(--ink); }
+.rd-tbl td.n { font-family:'DM Mono',monospace; font-size:.85rem; white-space:nowrap; color:var(--terra2); font-variant-numeric:tabular-nums; }
+.rd-tbl tr:last-child td { border-bottom:0; }
+.rd-tbl tr.group td { font-family:'Cormorant',serif; font-size:1.35rem; font-weight:600; color:#f3ebdf; padding-top:22px; background:rgba(224,122,60,.06); }
+.rd-tbl tbody tr:not(.group):hover td { background:rgba(224,122,60,.05); }
+.rd-tbl .opt { font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--clay); }
+.chip { display:inline-block; font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; padding:3px 8px; border:1px solid currentColor; white-space:nowrap; }
+.c-audio { color:var(--audio); } .c-midi { color:var(--midi); } .c-usb { color:var(--usb); }
+.rd-note { margin-top:18px; font-weight:300; color:var(--mid); max-width:72ch; }
+.rd-note + .rd-note { margin-top:8px; }
+
+.rd-fig { margin:0; background:#1e1712; border:1px solid var(--line); padding:clamp(14px,2.4vw,28px); display:flex; flex-direction:column; gap:16px; }
+.rd-fig .scroll { overflow-x:auto; }
+.rd-fig svg { display:block; width:100%; min-width:760px; height:auto; color:var(--ink); }
+.rd-fig figcaption { font-weight:300; color:var(--mid); max-width:80ch; line-height:1.7; }
+.rd-fig figcaption b { color:var(--ink); font-weight:500; }
+.rd-legend { display:flex; flex-wrap:wrap; gap:20px; font-family:'DM Mono',monospace; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); }
+.rd-legend i { display:inline-block; width:28px; height:0; border-top:3px solid; vertical-align:middle; margin-right:8px; }
+
+.rd-check { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.rd-check fieldset { border:1px solid var(--line); background:var(--card); margin:0; padding:22px 24px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+.rd-check legend { font-family:'Cormorant',serif; font-size:1.5rem; font-weight:600; color:#f3ebdf; padding:0 6px; }
+.rd-check label { display:flex; gap:12px; align-items:flex-start; font-weight:300; color:var(--ink); cursor:pointer; line-height:1.5; }
+.rd-check input { width:18px; height:18px; margin-top:3px; accent-color:var(--terra); flex:none; }
+.rd-check input:checked + span { color:var(--clay); text-decoration:line-through; text-decoration-color:rgba(224,122,60,.6); }
+.rd-check-bar { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:24px; }
+.rd-progress { font-family:'DM Mono',monospace; font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--terra2); }
+.rd-check-bar .btn { padding:11px 16px; font-size:.64rem; }
+
+.closing { text-align:center; }
+.closing .h-section { margin:16px auto 18px; max-width:780px; }
+.closing .lead { margin:0 auto 34px; }
+.closing .hero-btns { justify-content:center; }
+.closing .mail { display:block; margin-top:28px; font-family:'Cormorant',serif; font-size:1.5rem; font-style:italic; color:var(--white); }
+:focus-visible { outline:2px solid var(--terra2); outline-offset:2px; }
+
+@media print {
+  .pk-bar, .rd-toc, .no-print, .rd-cover-photo { display:none !important; }
+  body { background:#fff !important; color:#1a1612; font-size:11px; }
+  body::before { display:none; }
+  .rd-cover, .rd-card, .rd-tbl, .rd-fig, .rd-check fieldset, .bg-night { background:#fff !important; border-color:#ccc !important; }
+  .rd-cover { grid-template-columns:1fr; }
+  .rd-title, .rd-card h3, .glance b, .h-section, .rd-tbl tr.group td, .rd-tbl td, .rd-tbl td:first-child, .rd-card li, .rd-card li b, .lead, .rd-note, .rd-fig figcaption { color:#1a1612 !important; }
+  .rd-fig svg { color:#1a1612; min-width:0; }
+  .rd .section { padding:20px 0 !important; break-inside:avoid; }
+  .rd-fig, .rd-card, .rd-tbl { break-inside:avoid; }
+  .glance div, .rd-tbl th, .rd-tbl td { border-color:#ccc !important; }
+}
+
+.rd-setup { background:var(--card); border:1px solid rgba(224,122,60,.35); }
+.rd-setup summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 20px; align-items:center; padding:20px 24px; }
+.rd-setup summary::-webkit-details-marker { display:none; }
+.rd-setup summary .eyebrow { grid-column:1; }
+.rd-setup summary #rd-summary { grid-column:1; font-family:'Cormorant',serif; font-size:1.3rem; color:#f3ebdf; line-height:1.35; }
+.rd-edit { grid-column:2; grid-row:1 / span 2; font-family:'DM Mono',monospace; font-size:.64rem; letter-spacing:.18em; text-transform:uppercase; color:var(--white); background:var(--terra); padding:11px 16px; white-space:nowrap; }
+.rd-setup[open] .rd-edit { background:transparent; border:1px solid rgba(239,230,216,.3); }
+.rd-setup-body { border-top:1px solid var(--line); padding:24px; display:flex; flex-direction:column; gap:22px; }
+.rd-pick { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; }
+.rd-pick fieldset { border:0; margin:0; padding:0; min-width:0; display:flex; flex-direction:column; gap:10px; }
+.rd-pick legend { font-family:'DM Mono',monospace; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--clay); margin-bottom:6px; padding:0; }
+.rd-pick label { display:flex; gap:10px; align-items:center; font-weight:300; color:var(--ink); cursor:pointer; }
+.rd-pick input[type=checkbox] { width:18px; height:18px; accent-color:var(--terra); flex:none; }
+.rd-pick input:disabled + span { color:var(--clay); }
+.rd-seg { display:flex; flex-wrap:wrap; gap:6px; }
+.rd-seg label { gap:0; }
+.rd-seg input { position:absolute; opacity:0; pointer-events:none; }
+.rd-seg span { font-family:'DM Mono',monospace; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; padding:9px 12px; border:1px solid rgba(239,230,216,.25); color:var(--ink2); }
+.rd-seg input:checked + span { background:var(--terra); border-color:var(--terra); color:var(--white); }
+.rd-seg input:focus-visible + span { outline:2px solid var(--terra2); outline-offset:2px; }
+.rd-auto { font-weight:300; color:var(--mid); font-size:.95rem; }
+.rd-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.rd-actions .btn { padding:12px 16px; font-size:.64rem; }
+#rd-link { width:100%; font-family:'DM Mono',monospace; font-size:.8rem; background:#2b211a; border:1px solid rgba(239,230,216,.16); color:var(--ink); padding:10px 12px; }
+.rd-builder { padding-top:clamp(28px,4vw,40px); }
+.rd-setup-view { padding:20px 24px; display:flex; flex-direction:column; gap:6px; }
+.rd-setup-view #rd-summary { font-family:'Cormorant',serif; font-size:1.3rem; color:#f3ebdf; line-height:1.35; }
+@media print { .rd-setup-view #rd-summary { color:#1a1612 !important; } }
+@media(max-width:600px) { .rd-setup summary { grid-template-columns:1fr; } .rd-edit { grid-column:1; grid-row:auto; justify-self:start; } }
+@media print { .rd-setup-body, .rd-edit { display:none !important; } .rd-setup { background:#fff !important; border-color:#ccc !important; } .rd-setup summary #rd-summary { color:#1a1612 !important; } }
+</style>
+</head>
+<body class="rd" data-mode="edit">
+
+<div class="pk-bar">
+  <div class="wrap">
+    <a href="/es/" class="nav-logo"><img src="/assets/img/symbol-light.png" alt=""><span>Marcelo Bergés</span></a>
+    <div class="pk-bar-actions">
+      <button class="btn btn-ghost" data-print>Guardar en PDF</button>
+      <a href="/es/presskit/" class="btn btn-primary">Press kit</a>
+    </div>
+  </div>
+</div>
+
+<nav class="rd-toc" aria-label="Secciones del rider">
+  <div class="wrap">
+    <a href="#setup">Setup</a>
+    <small>Venue</small>
+    <a href="#venue">Requisitos</a>
+    <a href="#inputs">Entradas</a>
+    <a href="#stage">Stage plot</a>
+    <a href="#signal">Flujo de señal</a>
+    <small>Lo que llevo</small>
+    <a href="#cables">Cables</a>
+    <a href="#power">Corriente</a>
+    <a href="#checklist">Checklist</a>
+  </div>
+</nav>
+
+<header class="rd-cover">
+  <div class="rd-cover-photo"><img src="/assets/img/live-guitar.jpg" alt="Marcelo Bergés tocando en vivo con guitarra"></div>
+  <div class="rd-cover-text">
+    <span class="eyebrow">Rider técnico · 2026</span>
+    <h1 class="rd-title">LIVE SET<em>Marcelo Bergés 2026</em></h1>
+    <p class="lead" id="rd-lead">Un solo artista en vivo sobre Ableton Live. Todo se mezcla en el escenario dentro de un UA Apollo; a FOH le llega una salida estéreo L/R.</p>
+    <noscript><p class="lead">Activa JavaScript para ver el rider completo de este show.</p></noscript>
+  </div>
+</header>
+
+<div class="wrap" style="padding-top:clamp(32px,4vw,48px)">
+  <div class="glance" id="rd-facts"></div>
+</div>
+
+<div class="wrap rd-builder" id="setup">
+  <details class="rd-setup" open>
+    <summary>
+      <span class="eyebrow">Setup de este show</span>
+      <span id="rd-summary"></span>
+      <span class="rd-edit">Cambiar setup</span>
+    </summary>
+    <div class="rd-setup-body">
+      <div class="rd-pick">
+        <fieldset>
+          <legend>Flautas</legend>
+          <div class="rd-seg" role="radiogroup">
+            <label><input type="radio" name="rd-fl" value="0" id="rd-fl0"><span>Sin flauta</span></label>
+            <label><input type="radio" name="rd-fl" value="1" id="rd-fl1"><span>1</span></label>
+            <label><input type="radio" name="rd-fl" value="2" id="rd-fl2"><span>2</span></label>
+            <label><input type="radio" name="rd-fl" value="3" id="rd-fl3"><span>3</span></label>
+          </div>
+          <legend style="margin-top:12px">Instrumentos</legend>
+          <label><input type="checkbox" data-k="gt"><span>Guitarra Godin</span></label>
+          <label><input type="checkbox" data-k="ro"><span>Ronroco (con la guitarra, por pedal A/B)</span></label>
+          <label><input type="checkbox" data-k="rv"><span>Prophet Rev2 (desktop)</span></label>
+          <label><input type="checkbox" data-k="nd"><span>Nord Drum 3P</span></label>
+          <label><input type="checkbox" data-k="mt"><span>Moog Minitaur</span></label>
+          <label><input type="checkbox" data-k="hy"><span>ASM Hydrasynth</span></label>
+          <label><input type="checkbox" data-k="bf"><span>Waldorf Blofeld</span></label>
+          <label><input type="checkbox" data-k="dt"><span>Digitakt</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Control</legend>
+          <label><input type="checkbox" data-k="p2"><span>Push 2</span></label>
+          <label><input type="checkbox" data-k="x1"><span>Traktor X1 MK3</span></label>
+          <label><input type="checkbox" data-k="ks"><span>KeyStep 37 (obligatoria si llevas sintes)</span></label>
+          <label><input type="checkbox" data-k="am"><span>Ampero Control + pedal de expresión</span></label>
+          <legend style="margin-top:12px">Siempre</legend>
+          <p class="rd-auto">Mac M1 · UA Apollo · audífonos AIAIAI</p>
+        </fieldset>
+      </div>
+      <p class="rd-auto" id="rd-auto"></p>
+      <div class="rd-actions">
+        <button type="button" class="btn btn-primary" data-copy-base="/es/rider/">Copiar enlace (ES)</button>
+        <button type="button" class="btn btn-primary" data-copy-base="/rider/">Copy link (EN)</button>
+        <button type="button" class="btn btn-primary" data-print>Exportar PDF (ES)</button>
+        <a class="btn btn-primary" data-open-base="/rider/" data-open-suffix="&amp;print=1" href="/rider/?print=1" target="_blank" rel="noopener">Export PDF (EN) ↗</a>
+        <a class="btn btn-ghost" data-open-base="/es/rider/" href="/es/rider/" target="_blank" rel="noopener">Abrir rider público ↗</a>
+        <button type="button" class="btn btn-ghost" id="rd-full">Set completo</button>
+        <button type="button" class="btn btn-ghost" id="rd-min">Solo compu + Push + Apollo</button>
+      </div>
+      <input type="text" id="rd-link" readonly hidden aria-label="Enlace del rider">
+    </div>
+  </details>
+</div>
+
+<section class="section" id="venue">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="rd-for">Para el venue</span><br>
+        <span class="eyebrow">Requisitos</span>
+        <h2 class="h-section">Lo que pido <em>al venue.</em></h2>
+      </div>
+      <p class="lead">Llego con todo el equipo y los cables. Del venue necesito el espacio, la corriente y dos canales en la mesa.</p>
+    </div>
+    <div class="rd-cards">
+      <div class="rd-card"><h3>Escenario</h3><ul id="rd-req-stage"></ul></div>
+      <div class="rd-card"><h3>Sonido</h3><ul id="rd-req-sound"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="inputs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="rd-for">Para FOH</span><br>
+        <span class="eyebrow">Lista de entradas</span>
+        <h2 class="h-section">Dos canales, <em>mezcla hecha.</em></h2>
+      </div>
+      <p class="lead">La mezcla se hace en el escenario. FOH recibe el estéreo final y, si quiere, los instrumentos acústicos por separado.</p>
+    </div>
+    <div class="rd-tbl">
+      <table>
+        <thead><tr><th>Canal FOH</th><th>Fuente</th><th>Conector</th><th>Notas</th></tr></thead>
+        <tbody id="rd-inputs"></tbody>
+      </table>
+    </div>
+    <p class="rd-note" id="rd-onstage"></p>
+  </div>
+</section>
+
+<section class="section" id="stage">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="rd-for">Para el venue</span><br>
+        <span class="eyebrow">Stage plot</span>
+        <h2 class="h-section">Vista <em>desde arriba.</em></h2>
+      </div>
+      <p class="lead">Lo que no viene a este show desaparece del plano.</p>
+    </div>
+    <figure class="rd-fig">
+      <div class="scroll">
+    <svg viewBox="0 0 980 440" role="img" aria-label="Stage plot del setup elegido, visto desde arriba, con el artista detrás de la mesa y el público abajo.">
+      <g font-family="Outfit, sans-serif" font-size="12" fill="currentColor">
+        <text x="490" y="24" text-anchor="middle" font-size="11" fill="var(--clay)" letter-spacing="2">FONDO DEL ESCENARIO</text>
+        <!-- power -->
+        <rect x="560" y="40" width="200" height="22" rx="2" fill="none" stroke="var(--clay)" stroke-dasharray="4 3"/>
+        <text x="660" y="56" text-anchor="middle" font-size="11" fill="var(--clay)">Regleta 12 tomas (venue)</text>
+        <!-- performer -->
+        <circle cx="490" cy="105" r="26" fill="var(--terra)" stroke="currentColor" stroke-width="1.5"/>
+        <text data-t="perf" x="490" y="109" text-anchor="middle" font-weight="600">Flautas</text>
+        <circle data-g="fl" cx="330" cy="140" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text data-g="fl" data-t="fstand" x="315" y="128" text-anchor="end" font-size="11">Soporte 3 flautas</text>
+        <!-- mic stand -->
+        <circle data-g="fl" cx="400" cy="100" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <line data-g="fl" x1="400" y1="100" x2="440" y2="110" stroke="currentColor" stroke-width="1.5"/>
+        <text data-g="fl" x="380" y="80" text-anchor="end" font-size="11">Pie con boom · Shure MV7</text>
+        <!-- pedals -->
+        <rect data-g="am" x="520" y="138" width="110" height="26" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/>
+        <text data-g="am" x="575" y="155" text-anchor="middle" font-size="11">Ampero (BT)</text>
+        <rect data-g="am" x="640" y="138" width="34" height="26" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/>
+        <text data-g="am" x="657" y="155" text-anchor="middle" font-size="10">EXP</text>
+        <text data-g="am" x="690" y="155" font-size="11" fill="var(--clay)">(suelo)</text>
+        <circle data-g="gt" cx="800" cy="110" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text data-g="gt" x="818" y="114" font-size="11">Soporte guitarra</text>
+        <!-- keyboard stand -->
+        <rect data-g="side" x="60" y="150" width="200" height="200" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/>
+        <text data-g="side" data-t="sideT" x="160" y="172" text-anchor="middle" font-size="11" fill="var(--clay)">Mesa lateral 60 × 60</text>
+        <rect data-g="rv" x="72" y="190" width="86" height="70" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.2"/>
+        <text data-g="rv" x="115" y="222" text-anchor="middle" font-size="11" font-weight="600">Rev2</text>
+        <text data-g="rv" x="115" y="238" text-anchor="middle" font-size="10" fill="var(--clay)">desktop</text>
+        <rect data-g="mt" x="72" y="285" width="86" height="40" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.2"/>
+        <text data-g="mt" x="115" y="309" text-anchor="middle" font-size="11">Minitaur</text>
+        <rect data-g="hy" x="166" y="190" width="86" height="70" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.2"/>
+<text data-g="hy" x="209" y="229" text-anchor="middle" font-size="11" font-weight="600">Hydrasynth</text>
+<rect data-g="bf" x="166" y="285" width="86" height="40" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.2"/>
+<text data-g="bf" x="209" y="309" text-anchor="middle" font-size="11">Blofeld</text>
+<circle data-g="ro" cx="800" cy="150" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text data-g="ro" x="818" y="154" font-size="11">Soporte ronroco</text>
+<rect data-g="ab" x="440" y="138" width="70" height="26" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/>
+<text data-g="ab" x="475" y="155" text-anchor="middle" font-size="11">A/B</text>
+<!-- table -->
+        <rect x="290" y="185" width="420" height="150" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <rect data-g="sp" x="305" y="312" width="88" height="18" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.2"/>
+        <text data-g="sp" x="349" y="325" text-anchor="middle" font-size="10">MIDI Splitter</text>
+        <rect data-g="op" x="405" y="306" width="182" height="22" rx="2" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+        <text data-g="op" x="496" y="321" text-anchor="middle" font-size="11">OctoPre · rack 1U bajo la mesa</text>
+        <text data-t="table" x="300" y="352" font-size="11" fill="var(--clay)">Mesa 180 × 80 cm</text>
+        <g fill="var(--card)" stroke="currentColor" stroke-width="1.2">
+          <rect data-g="p2" x="305" y="200" width="88" height="70" rx="2"/>
+          <rect x="405" y="200" width="100" height="62" rx="2"/>
+          <rect x="405" y="268" width="100" height="30" rx="2"/>
+          <rect data-g="x1" x="517" y="200" width="70" height="48" rx="2"/>
+          <rect data-g="dt" x="599" y="200" width="98" height="52" rx="2"/>
+          <rect data-g="nd" x="599" y="260" width="98" height="40" rx="2"/>
+          <rect data-g="ks" x="305" y="278" width="88" height="30" rx="2"/>
+          <rect data-g="hub" x="517" y="258" width="70" height="40" rx="2"/>
+        </g>
+        <g text-anchor="middle" font-size="11">
+          <text data-g="p2" x="349" y="239">Push 2</text>
+          <text x="455" y="235">Mac</text>
+          <text x="455" y="287">Apollo</text>
+          <text data-g="x1" x="552" y="228">X1 MK3</text>
+          <text data-g="dt" x="648" y="230">Digitakt</text>
+          <text data-g="nd" x="648" y="284">Nord Drum 3P</text>
+          <text data-g="ks" x="349" y="297">KeyStep 37</text>
+          <text data-g="hub" x="552" y="282">Hub USB</text>
+        </g>
+        <!-- wedge -->
+        <text x="490" y="385" text-anchor="middle" font-size="11" fill="var(--clay)">Sin cuña · audífonos inalámbricos</text>
+        <!-- FOH -->
+        <line x1="710" y1="290" x2="830" y2="290" stroke="var(--audio)" stroke-width="2.5"/>
+        <line x1="830" y1="290" x2="830" y2="400" stroke="var(--audio)" stroke-width="2.5"/>
+        <polygon points="824,396 836,396 830,408" fill="var(--audio)"/>
+        <text x="840" y="350" font-size="11" fill="var(--audio)" font-family="DM Mono, monospace">2 × TRS → FOH</text>
+        <text x="490" y="428" text-anchor="middle" font-size="11" fill="var(--clay)" letter-spacing="2">PÚBLICO</text>
+      </g>
+    </svg>
+      </div>
+      <figcaption id="rd-stage-cap"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="signal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="rd-for">Para FOH</span><br>
+        <span class="eyebrow">Flujo de señal</span>
+        <h2 class="h-section">Qué se conecta <em>con qué.</em></h2>
+      </div>
+      <div class="rd-legend" aria-hidden="true">
+        <span><i style="border-color:var(--audio)"></i>Audio</span>
+        <span><i style="border-color:var(--audio);border-top-style:dotted"></i>ADAT óptico</span>
+        <span><i style="border-color:var(--midi)"></i>MIDI DIN</span>
+        <span><i style="border-color:var(--usb);border-top-style:dashed"></i>USB / Thunderbolt</span>
+      </div>
+    </div>
+    <figure class="rd-fig">
+      <div class="scroll">
+    <svg id="rd-flow" role="img" viewBox="0 0 1000 600" aria-label="Diagrama del flujo de señal del setup elegido: qué entra al Apollo, al OctoPre y al Mac, y cómo viaja el MIDI."></svg>
+      </div>
+      <figcaption id="rd-flow-cap"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="cables">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="rd-for">Lo que llevo</span><br>
+        <span class="eyebrow">Cables</span>
+        <h2 class="h-section">Cada cable, <em>de dónde a dónde.</em></h2>
+      </div>
+      <p class="lead">Además, de repuesto: 1 XLR, 2 jacks, 1 MIDI, 1 USB de cada tipo y cinta gaffer.</p>
+    </div>
+    <div class="rd-tbl">
+      <table>
+        <thead><tr><th>Cant.</th><th>Cable</th><th>De → a</th><th>Tipo</th></tr></thead>
+        <tbody id="rd-cables"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="power">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="rd-for">Lo que llevo</span><br>
+        <span class="eyebrow">Corriente</span>
+        <h2 class="h-section" id="rd-power-title">Enchufes, <em>una regleta.</em></h2>
+      </div>
+      <p class="lead">La regleta la pone el venue. Llevo una propia por si acaso.</p>
+    </div>
+    <div class="rd-tbl">
+      <table>
+        <thead><tr><th>Equipo</th><th>Alimentación</th></tr></thead>
+        <tbody id="rd-power"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section no-print" id="checklist">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="rd-for">Lo que llevo</span><br>
+        <span class="eyebrow">Checklist</span>
+        <h2 class="h-section">Antes de <em>salir de casa.</em></h2>
+      </div>
+      <p class="lead">Solo lo de este setup. Se guarda en este navegador; desmarca todo para el próximo show.</p>
+    </div>
+    <div class="rd-check-bar"><span class="rd-progress" id="rd-progress" aria-live="polite"></span><button type="button" class="btn btn-ghost" id="rd-reset">Desmarcar todo</button></div>
+    <form class="rd-check" id="rd-checklist"></form>
+  </div>
+</section>
+
+<section class="section bg-night on-dark closing" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Preguntas técnicas</span>
+    <h2 class="h-section">¿Algo no encaja <em>con tu montaje?</em></h2>
+    <p class="lead">Escríbeme y lo adaptamos: canales, mesas, horarios o monitoreo.</p>
+    <div class="hero-btns no-print">
+      <a href="/es/presskit/#booking" class="btn btn-primary">Contratar</a>
+      <a href="/es/presskit/" class="btn btn-ghost">Press kit</a>
+    </div>
+    <a class="mail" href="mailto:marcelo@marcelo-berges.com?subject=Rider%20t%C3%A9cnico">marcelo@marcelo-berges.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0">
+      <span>Marcelo-Bergés® © <span class="yr">2026</span> · Música · Movimiento · Consciencia</span>
+      <span><a href="/es/" style="color:inherit">marcelo-berges.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/rider.js?v=20261127e"></script>
+</body>
+</html>

@@ -61,6 +61,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://marcelo-berges.com/es/presskit/"/>
   </url>
   <url>
+    <loc>https://marcelo-berges.com/rider/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcelo-berges.com/rider/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marcelo-berges.com/es/rider/"/>
+  </url>
+  <url>
+    <loc>https://marcelo-berges.com/es/rider/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcelo-berges.com/rider/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marcelo-berges.com/es/rider/"/>
+  </url>
+  <url>
     <loc>https://marcelo-berges.com/shop/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://marcelo-berges.com/shop/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://marcelo-berges.com/es/tienda/"/>
