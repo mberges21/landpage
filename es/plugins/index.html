@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Hidden page: not in the menu, the footer or sitemap.xml, and kept out of search engines. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Plugins · Marcelo Bergés</title>
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261108k">
+<style>
+  .pl-hero { padding:clamp(140px, 18vw, 200px) 0 clamp(40px, 6vw, 70px); }
+  .pl-hero h1 { font-family:'Cormorant',serif; font-weight:400; font-size:clamp(2.8rem, 7vw, 5.2rem); line-height:.95; color:#f3ebdf; margin:18px 0 22px; }
+  .pl-hero h1 em { color:var(--terra); }
+  .pl-hero .lead { max-width:62ch; color:#d2c2ad; }
+  .pl-index { display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; }
+  .pl-index a { font-family:'DM Mono',monospace; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:#f3ebdf;
+                border:1px solid var(--line); padding:9px 14px; text-decoration:none; transition:border-color .3s, color .3s; }
+  .pl-index a:hover { border-color:var(--terra); color:var(--terra); }
+  .pl { padding:clamp(56px, 8vw, 96px) 0; border-top:1px solid var(--line); scroll-margin-top:80px; }
+  .pl-head { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); gap:clamp(28px, 5vw, 64px); align-items:start; }
+  @media(max-width:900px) { .pl-head { grid-template-columns:minmax(0, 1fr); } }
+  .pl-meta { font-family:'DM Mono',monospace; font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--clay); }
+  .pl h2 { font-family:'Cormorant',serif; font-weight:600; font-size:clamp(2.4rem, 5vw, 3.6rem); line-height:1; color:#f3ebdf; margin:14px 0 18px; }
+  .pl p { font-weight:300; color:#d2c2ad; margin:0 0 14px; }
+  .pl ul { margin:6px 0 18px; padding-left:1.1em; color:#d2c2ad; font-weight:300; }
+  .pl li { margin:6px 0; }
+  .pl-face { background:#120e0b; border:1px solid var(--line); padding:clamp(8px, 1.2vw, 12px); }
+  .pl-face img { display:block; width:100%; height:auto; }
+  .pl-videos { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap:28px; margin-top:clamp(32px, 5vw, 48px); }
+  .pl-video figure { margin:0; }
+  .pl-video video { display:block; width:100%; height:auto; aspect-ratio:16 / 9; background:#120e0b; border:1px solid var(--line); }
+  .pl-video figcaption { margin-top:10px; font-family:'DM Mono',monospace; font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--mid); }
+  .pl-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .pl-tag { font-family:'DM Mono',monospace; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:#f3ebdf; border:1px solid var(--line); padding:6px 10px; }
+  .pl-tag.soon { border-color:var(--terra); color:var(--terra); }
+  .pl-note { font-size:.86rem; color:var(--mid); font-weight:300; }
+  .pl-req { padding:clamp(56px, 8vw, 90px) 0; border-top:1px solid var(--line); }
+  .pl-req h2 { font-family:'Cormorant',serif; font-weight:600; font-size:clamp(2rem, 4vw, 2.8rem); color:#f3ebdf; margin:14px 0 18px; }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="/es/" class="nav-logo">
+      <img src="/assets/img/symbol-light.png" alt="">
+      <span>Marcelo Bergés</span>
+    </a>
+    <div class="nav-links">
+      <a href="/es/actuaciones/">Actuaciones</a>
+      <a href="/es/danza-y-rituales/">Danza</a>
+      <a href="/es/estudio/">Estudio</a>
+      <a href="/es/academia/">Academia</a>
+      <a href="/es/tienda/">Tienda</a>
+      <a href="/es/#about">Sobre mí</a>
+    </div>
+    <button class="hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close" aria-label="Cerrar menú">×</button>
+  <a href="/es/"><small>00</small>Inicio</a>
+  <a href="/es/actuaciones/"><small>01</small>Actuaciones</a>
+  <a href="/es/danza-y-rituales/"><small>02</small>Danza</a>
+  <a href="/es/estudio/"><small>03</small>Estudio</a>
+  <a href="/es/academia/"><small>04</small>Academia</a>
+  <a href="/es/tienda/"><small>05</small>Tienda</a>
+</div>
+
+<main class="bg-night on-dark">
+
+<header class="pl-hero">
+  <div class="wrap">
+    <span class="eyebrow">Plugins · VST3 · AU · macOS</span>
+    <h1>Instrumentos<br><em>de mi estudio.</em></h1>
+    <p class="lead">Plugins que diseño y construyo para mi propia música: un mastering de una perilla, un explorador de samples,
+      una matriz de glitch y editores para mis sintes. Cada uno tiene su propia cara, hecha a mano. Ninguno se conecta
+      a internet, lee tus archivos ni abre otros programas.</p>
+    <div class="pl-index" role="navigation" aria-label="Plugins">
+      <a href="#alquimia">Alquimia</a>
+      <a href="#chaman">Chamán</a>
+      <a href="#glitcher">Glitcher</a>
+      <a href="#hydra">Hydra Editor</a>
+      <a href="#rev2">Rev2 Editor</a>
+    </div>
+  </div>
+</header>
+
+<!-- ALQUIMIA -->
+<section class="pl" id="alquimia">
+  <div class="wrap">
+    <div class="pl-head">
+      <div>
+        <span class="pl-meta">Efecto de audio · para el master · v0.6.3</span>
+        <h2>Alquimia</h2>
+        <p>Una cadena de mastering completa detrás de una sola perilla: <b>MAGIA</b>. La giras y la cadena escucha tu
+          tema y se ajusta sola. Si quieres decidir tú, haces clic en cualquier perilla y queda en tus manos.</p>
+        <ul>
+          <li><b>Tono, Golpe, Calor, Aire y Techo:</b> ecualización, compresión de tres bandas, saturación de válvula,
+            brillo y el techo del limitador.</li>
+          <li>Medidores VU, LUFS integrado y pico real, para llegar a plataformas sin sorpresas.</li>
+          <li>Nunca suena más fuerte de lo que dice el techo.</li>
+        </ul>
+        <div class="pl-tags"><span class="pl-tag">VST3 · AU</span><span class="pl-tag">Apple silicon + Intel</span><span class="pl-tag soon">Descarga gratis · pronto</span></div>
+      </div>
+      <div class="pl-face"><img src="/assets/img/plugins/alquimia.jpg" alt="Cara de Alquimia: dos medidores VU, la perilla grande MAGIA, cinco perillas de carácter y las pantallas de tónica, LUFS y limitador" width="1600" height="693" loading="lazy"></div>
+    </div>
+    <div class="pl-videos">
+      <div class="pl-video"><figure>
+        <video src="/assets/video/plugins/alquimia-uso.mp4" poster="/assets/img/plugins/alquimia-uso-poster.jpg" controls playsinline preload="none" width="1280" height="720"></video>
+        <figcaption>Cómo se usa</figcaption>
+      </figure></div>
+      <div class="pl-video"><figure>
+        <video src="/assets/video/plugins/alquimia-flujo.mp4" poster="/assets/img/plugins/alquimia-flujo-poster.jpg" controls playsinline preload="none" width="1280" height="720"></video>
+        <figcaption>El flujo de la señal · 55 s</figcaption>
+      </figure></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAMÁN -->
+<section class="pl" id="chaman">
+  <div class="wrap">
+    <div class="pl-head">
+      <div>
+        <span class="pl-meta">Instrumento · tus samples · v0.3.0</span>
+        <h2>Chamán</h2>
+        <p>Tus samples dejan de ser una lista de carpetas y se vuelven una visión: cada sonido es una luz, agrupada por
+          familia, tono, pulso, carácter u origen. Pasas la mano por encima y los escuchas.</p>
+        <ul>
+          <li>Filtra por escala y tónica: solo aparecen los sonidos que encajan con tu tema.</li>
+          <li>Arma un kit de 16 pads y arrástralo a Live, o prepáralo para el Digitakt.</li>
+          <li>Pídeselo con palabras: "kick 120 oscuro", "Am loop".</li>
+        </ul>
+        <div class="pl-tags"><span class="pl-tag">VST3 · AU</span><span class="pl-tag">Apple silicon + Intel</span><span class="pl-tag soon">Descarga gratis · pronto</span></div>
+      </div>
+      <div class="pl-face"><img src="/assets/img/plugins/chaman.jpg" alt="Cara de Chamán: la visión de samples como hilos de luz, la lista de familias a la izquierda y la fila de 16 pads abajo" width="1240" height="800" loading="lazy"></div>
+    </div>
+    <div class="pl-videos">
+      <div class="pl-video"><figure>
+        <video src="/assets/video/plugins/chaman-flujo.mp4" poster="/assets/img/plugins/chaman-flujo-poster.jpg" controls playsinline preload="none" width="1280" height="720"></video>
+        <figcaption>Cómo funciona · 55 s</figcaption>
+      </figure></div>
+    </div>
+  </div>
+</section>
+
+<!-- GLITCHER -->
+<section class="pl" id="glitcher">
+  <div class="wrap">
+    <div class="pl-head">
+      <div>
+        <span class="pl-meta">Efecto de audio · glitch a tempo · v0.5.0</span>
+        <h2>Glitcher</h2>
+        <p>Una matriz de 16 pasos con nueve capas de glitch: repeat, stutter, reverse, gate, crush, filter, echo,
+          tape stop y resonate. El reloj de Live mueve la matriz, así que todo cae siempre a tempo.</p>
+        <ul>
+          <li>Pinta pasos con el mouse, o dispara capas con el teclado y en vivo.</li>
+          <li>8 patrones, rituales (mirror, rise, storm, stop) y DICE para sorprenderte.</li>
+          <li>Atrás, un panel para cablear el orden de los efectos.</li>
+        </ul>
+        <div class="pl-tags"><span class="pl-tag">VST3 · AU</span><span class="pl-tag">Apple silicon + Intel</span><span class="pl-tag soon">Descarga gratis · pronto</span></div>
+      </div>
+      <div class="pl-face"><img src="/assets/img/plugins/glitcher.jpg" alt="Cara de Glitcher: nueve capas a la izquierda, la matriz de 16 pasos con celdas encendidas y el panel de controles abajo" width="1600" height="1148" loading="lazy"></div>
+    </div>
+    <div class="pl-videos">
+      <div class="pl-video"><figure>
+        <video src="/assets/video/plugins/glitcher-flujo.mp4" poster="/assets/img/plugins/glitcher-flujo-poster.jpg" controls playsinline preload="none" width="1280" height="720"></video>
+        <figcaption>El flujo de la señal · 55 s</figcaption>
+      </figure></div>
+    </div>
+  </div>
+</section>
+
+<!-- HYDRA EDITOR -->
+<section class="pl" id="hydra">
+  <div class="wrap">
+    <div class="pl-head">
+      <div>
+        <span class="pl-meta">Editor · para ASM Hydrasynth Desktop · v0.2.0</span>
+        <h2>Hydra Editor</h2>
+        <p>Todo el Hydrasynth en una sola pantalla, con la ruta completa del sonido a la vista: osciladores, mutantes,
+          filtros, envolventes, LFOs, efectos, macros y la matriz de modulación, que se enciende cuando suena.</p>
+        <ul>
+          <li><b>Prompt:</b> escribe "sub cuadrado seco con fm" y el sinte lo arma, con tres variaciones y deshacer.</li>
+          <li>Manda solo lo que cambias, por NRPN al sonido actual. Nunca guarda nada en el sinte.</li>
+          <li>El sonido se guarda con tu set de Live.</li>
+        </ul>
+        <div class="pl-tags"><span class="pl-tag">VST3 · AU</span><span class="pl-tag">USB MIDI</span><span class="pl-tag soon">Video · pronto</span></div>
+      </div>
+      <div class="pl-face"><img src="/assets/img/plugins/hydraeditor.jpg" alt="Cara de Hydra Editor: los módulos del sinte conectados por la ruta de la señal y la página de prompt con sus variaciones" width="1600" height="890" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- REV2 EDITOR -->
+<section class="pl" id="rev2">
+  <div class="wrap">
+    <div class="pl-head">
+      <div>
+        <span class="pl-meta">Editor · para Sequential Prophet Rev2 · v0.1.0</span>
+        <h2>Rev2 Editor</h2>
+        <p>Cada parámetro del programa del Rev2 en una perilla: osciladores, filtro, envolventes, LFOs, efectos,
+          arpegiador y las capas A y B.</p>
+        <ul>
+          <li>Selector de patches con sus nombres; lee el programa del sinte y lo muestra.</li>
+          <li>Secuenciador de pasos dentro del plugin.</li>
+        </ul>
+        <div class="pl-tags"><span class="pl-tag">VST3 · AU</span><span class="pl-tag">MIDI</span><span class="pl-tag soon">Video · pronto</span></div>
+      </div>
+      <div class="pl-face"><img src="/assets/img/plugins/rev2editor.jpg" alt="Cara de Rev2 Editor: osciladores, mezclador, filtro, envolventes, LFO, efectos, arpegiador y voces" width="1600" height="890" loading="lazy"></div>
+    </div>
+    <p class="pl-note" style="margin-top:28px">Hydrasynth es marca de ASM; Prophet y Rev2 son marcas de Sequential. Estos editores son independientes, sin afiliación con esas empresas.</p>
+  </div>
+</section>
+
+<section class="pl-req">
+  <div class="wrap">
+    <span class="eyebrow">Requisitos</span>
+    <h2>Para usarlos</h2>
+    <p class="pl-note">macOS 11 o más nuevo, en Mac con Apple silicon o Intel. VST3 (Ableton Live, Bitwig, Reaper…) o AU (Logic,
+      GarageBand, Live). Los editores necesitan su sinte conectado.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>Marcelo-Bergés® © <span class="yr">2026</span></span>
+      <span>marcelo-berges.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=20261105a"></script>
+</body>
+</html>
